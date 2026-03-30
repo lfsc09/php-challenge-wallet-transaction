@@ -16,7 +16,8 @@ class WalletService
     private TransactionRepositoryInterface $txRepo,
     private TransactionManagerInterface $txManager,
     private IdempotencyStoreInterface $idempotency,
-  ) {}
+  ) {
+  }
 
   public function getBalance(string $userId): int
   {

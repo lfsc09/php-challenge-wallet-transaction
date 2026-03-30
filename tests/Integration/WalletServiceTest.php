@@ -30,7 +30,7 @@ final class WalletServiceTest extends TestCase
     $this->txRepo = new InMemoryTransactionRepository();
     $this->txManagerStorage = [];
     $this->txManager = new TransactionManager(
-      $this->txManagerStorage
+      $this->txManagerStorage,
     );
     $this->idempotency = new InMemoryIdempotencyStore();
   }
@@ -44,7 +44,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
     $walletService->deposit($user->getId(), 1000, Uuid::uuid4()->toString());
     $balance = $walletService->getBalance($user->getId());
@@ -58,7 +58,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
 
     $this->expectException(UnexistentUserException::class);
@@ -74,7 +74,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
     $walletService->deposit($user->getId(), 1000, Uuid::uuid4()->toString());
     $balance = $walletService->getBalance($user->getId());
@@ -91,7 +91,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
     $idempotencyKey = Uuid::uuid4()->toString();
     $walletService->deposit($user->getId(), 1000, $idempotencyKey);
@@ -107,7 +107,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
 
     $this->expectException(UnexistentUserException::class);
@@ -123,7 +123,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
     $walletService->deposit($user->getId(), 1000, Uuid::uuid4()->toString());
     $walletService->withdraw($user->getId(), 500, Uuid::uuid4()->toString());
@@ -141,7 +141,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
     $walletService->deposit($user->getId(), 1000, Uuid::uuid4()->toString());
     $idempotencyKey = Uuid::uuid4()->toString();
@@ -158,7 +158,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
 
     $this->expectException(UnexistentUserException::class);
@@ -174,7 +174,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
     $walletService->deposit($user->getId(), 1000, Uuid::uuid4()->toString());
 
@@ -192,7 +192,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
     $walletService->deposit($user1->getId(), 1000, Uuid::uuid4()->toString());
     $walletService->transfer($user1->getId(), $user2->getId(), 500, Uuid::uuid4()->toString());
@@ -214,7 +214,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
     $walletService->deposit($user1->getId(), 1000, Uuid::uuid4()->toString());
     $idempotencyKey = Uuid::uuid4()->toString();
@@ -237,7 +237,7 @@ final class WalletServiceTest extends TestCase
       $this->walletRepo,
       $this->txRepo,
       $this->txManager,
-      $this->idempotency
+      $this->idempotency,
     );
     $walletService->deposit($user->getId(), 1000, Uuid::uuid4()->toString());
 

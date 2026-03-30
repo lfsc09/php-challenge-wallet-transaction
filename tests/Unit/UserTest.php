@@ -12,7 +12,7 @@ final class UserTest extends TestCase
   {
     $user = new User(
       Uuid::uuid4()->toString(),
-      'John Doe'
+      'John Doe',
     );
 
     $this->assertEquals('John Doe', $user->getName());
@@ -23,13 +23,13 @@ final class UserTest extends TestCase
   {
     $user = new User(
       Uuid::uuid4()->toString(),
-      'Jane Doe'
+      'Jane Doe',
     );
 
     $wallet = new Wallet(
       Uuid::uuid4()->toString(),
       $user->getId(),
-      new Money(0)
+      new Money(0),
     );
 
     $user->setWalletId($wallet->getId());
@@ -43,7 +43,7 @@ final class UserTest extends TestCase
 
     new User(
       '', // Empty ID
-      'John Doe'
+      'John Doe',
     );
   }
 
@@ -53,7 +53,7 @@ final class UserTest extends TestCase
 
     new User(
       Uuid::uuid4()->toString(),
-      '' // Empty name
+      '', // Empty name
     );
   }
 }

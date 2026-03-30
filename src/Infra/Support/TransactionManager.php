@@ -10,8 +10,9 @@ use App\Infra\Contract\TransactionManagerInterface;
 class TransactionManager implements TransactionManagerInterface
 {
   public function __construct(
-    private array &$storage // reference to global state
-  ) {}
+    private array &$storage, // reference to global state
+  ) {
+  }
 
   public function run(callable $callback): mixed
   {

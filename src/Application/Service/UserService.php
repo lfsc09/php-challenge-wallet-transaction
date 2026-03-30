@@ -14,7 +14,8 @@ class UserService
   public function __construct(
     private UserRepositoryInterface $userRepo,
     private WalletRepositoryInterface $walletRepo,
-  ) {}
+  ) {
+  }
 
   public function getUserById(string $userId): ?User
   {
@@ -33,7 +34,7 @@ class UserService
         $walletId,
         $userId,
         new Money(0),
-      )
+      ),
     );
 
     $user->setWalletId($walletId);

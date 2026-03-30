@@ -9,7 +9,7 @@ class Wallet
   public function __construct(
     private string $id,
     private string $userId,
-    private Money $balance = new Money(0)
+    private Money $balance = new Money(0),
   ) {
     if (empty($id) || empty($userId)) {
       throw new \InvalidArgumentException();
@@ -20,7 +20,7 @@ class Wallet
   {
     $this->balance = $this->balance->add($amount);
   }
-  
+
   public function withdraw(Money $amount): void
   {
     $this->balance = $this->balance->subtract($amount);

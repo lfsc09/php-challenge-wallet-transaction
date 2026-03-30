@@ -13,7 +13,7 @@ final class WalletTest extends TestCase
     $wallet = new Wallet(
       Uuid::uuid4()->toString(),
       Uuid::uuid4()->toString(),
-      new Money(0)
+      new Money(0),
     );
     $wallet->deposit(new Money(1000)); // Add $10.00
 
@@ -25,7 +25,7 @@ final class WalletTest extends TestCase
     $wallet = new Wallet(
       Uuid::uuid4()->toString(),
       Uuid::uuid4()->toString(),
-      new Money(1000)
+      new Money(1000),
     );
     $wallet->withdraw(new Money(500)); // Subtract $5.00
 
@@ -39,7 +39,7 @@ final class WalletTest extends TestCase
     $wallet = new Wallet(
       Uuid::uuid4()->toString(),
       Uuid::uuid4()->toString(),
-      new Money(1000)
+      new Money(1000),
     );
     $wallet->withdraw(new Money(1500)); // Attempt to subtract $15.00
   }
@@ -49,7 +49,7 @@ final class WalletTest extends TestCase
     $wallet = new Wallet(
       Uuid::uuid4()->toString(),
       Uuid::uuid4()->toString(),
-      new Money(0)
+      new Money(0),
     );
 
     $this->assertInstanceOf(Wallet::class, $wallet);
@@ -63,7 +63,7 @@ final class WalletTest extends TestCase
     new Wallet(
       '',
       Uuid::uuid4()->toString(),
-      new Money(0)
+      new Money(0),
     );
   }
 
@@ -74,7 +74,7 @@ final class WalletTest extends TestCase
     new Wallet(
       Uuid::uuid4()->toString(),
       '',
-      new Money(0)
+      new Money(0),
     );
   }
 }

@@ -27,9 +27,9 @@ final class UserServiceTest extends TestCase
 
     $createdUser = $userService->createUser('John Doe');
     $this->assertNotNull($createdUser);
-    
+
     $user = $userService->getUserById($createdUser->getId());
-    
+
     $this->assertNotNull($user);
     $this->assertEquals($createdUser->getId(), $user->getId());
   }
@@ -42,7 +42,7 @@ final class UserServiceTest extends TestCase
     );
 
     $user = $userService->createUser('Jane Doe');
-    
+
     $this->assertNotNull($user);
     $this->assertEquals('Jane Doe', $user->getName());
     $this->assertNotNull($user->getWalletId());
