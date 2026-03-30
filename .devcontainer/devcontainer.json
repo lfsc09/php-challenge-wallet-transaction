@@ -1,0 +1,19 @@
+{
+  "name": "PHP Dev",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [8000],
+  "postCreateCommand": "composer install || true",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "xdebug.php-debug",
+        "felixfbecker.php-debug",
+        "mikestead.dotenv",
+        "neilbrayfield.php-docblocker"
+      ]
+    }
+  }
+}

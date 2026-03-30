@@ -1,0 +1,6 @@
+# Ignore the vendor directory
+/vendor
+
+# Ignore phpunit cache and logs
+.phpunit.result.cache
+phpunit.log
