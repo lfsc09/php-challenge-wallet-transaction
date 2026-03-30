@@ -14,11 +14,12 @@
     }
   },
   "require": {
+    "php": "^8.3",
     "ramsey/uuid": "^4.9"
   },
   "scripts": {
-    "format": "php-cs-fixer fix src tests --allow-risky=yes",
-    "format:check": "php-cs-fixer fix src tests --dry-run --diff --allow-risky=yes",
+    "format": "php-cs-fixer fix",
+    "format:check": "php-cs-fixer fix --dry-run --diff",
     "test": "phpunit"
   }
 }
